@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitClub Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <span class="logo">FitClub</span>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#shop" class="nav-link">Shop</a>
+            <a href="#programs" class="nav-link">Programs</a>
+        </div>
+        <div class="navbar-right">
+            <div class="cart-icon-container">
+                <i class="ri-shopping-cart-line"></i>
+                <span class="cart-count" id="headerCartCount">0</span>
+            </div>
+            <div class="profile-dropdown">
+                <span class="user-info profile-toggle">
+                    <img id="userAvatar" class="avatar" src="assets/images/default-avatar.jpg" alt="Profile" />
+                    <span id="userName">User</span>
+                    <span id="membershipType" class="membership-type">Membership</span>
+                    <i class="ri-arrow-down-s-line"></i>
+                </span>
+                <div class="dropdown-menu" id="profileDropdownMenu">
+                    <a href="#profile" class="dropdown-item">Profile</a>
+                    <button id="logoutBtn" class="dropdown-item btn-logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Overview -->
+        <div id="dashboard" class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2 class="card-title">Enrolled Programs</h2>
+                    <span id="enrolledCount">0</span>
+                </div>
+                <div class="loading" id="programsLoading">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div class="programs-grid" id="enrolledPrograms"></div>
+            </div>
+
+            
+            <div class="dashboard-card" id="shoppingCartSection">
+                <div class="card-header">
+                    <h2 class="card-title">Shopping Cart</h2>
+                    <span id="cartCount">0</span>
+                </div>
+                <div class="loading" id="cartLoading">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div class="cart-items" id="cartItems"></div>
+                <a href="#" id="viewAllCart" class="view-all-link">View All</a>
+                <button class="btn" id="placeOrderBtn" style="margin-top: 1rem; width: 100%;">
+                    <i class="ri-shopping-cart-line"></i>
+                    Place Order
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Orders</h2>
+                </div>
+                <div class="loading" id="ordersLoading">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div class="orders-list" id="recentOrders"></div>
+            </div>
+        </div>
+
+        <!-- Available Programs -->
+        <div id="programs" class="dashboard-card" style="margin-bottom: 2rem;">
+            <div class="card-header">
+                <h2 class="card-title">Available Programs</h2>
+            </div>
+            <div class="loading" id="availableProgramsLoading">
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="programs-grid" id="availablePrograms"></div>
+        </div>
+
+        <!-- Shop Products -->
+        <div id="shop" class="dashboard-card">
+            <div class="card-header">
+                <h2 class="card-title">Shop Products</h2>
+            </div>
+            <div class="loading" id="productsLoading">
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="products-grid" id="shopProducts"></div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeCartModal">&times;</span>
+            <h2>Your Shopping Cart</h2>
+            <div class="cart-items" id="modalCartItems"></div>
+        </div>
+    </div>
+
+    <div id="orderDetailsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" id="closeOrderDetailsModal">&times;</span>
+            <h2>Enter Delivery & Payment Details</h2>
+            <form id="orderDetailsForm">
+                <label>
+                    Address:<br>
+                    <textarea id="orderAddress" required style="width:100%;"></textarea>
+                </label><br><br>
+                <label>
+                    Payment Method:<br>
+                    <select id="orderPayment" required>
+                        <option value="">Select</option>
+                        <option value="cod">Cash on Delivery</option>
+                        <option value="card">Credit/Debit Card</option>
+                    </select>
+                </label><br><br>
+                <button type="submit" class="btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    
+    <script>
+    // Toast Notification
+    function showToast(message, type = 'info') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast show ' + type;
+        setTimeout(() => {
+            toast.className = 'toast';
+        }, 3000);
+        
+    }
+    // Update Cart Counter
+    function updateCartCounter(count) {
+        const headerCartCount = document.getElementById('headerCartCount');
+        const cartCount = document.getElementById('cartCount');
+        headerCartCount.textContent = count;
+        cartCount.textContent = count;
+    }
+
+    // Add to Cart Function
+    async function addToCart(productId) {
+        try {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showToast('Please login to add items to cart', 'error');
+                return;
+            }
+
+            const response = await fetch('/api/cart/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ productId })
+            });
+
+            if (!response.ok) throw new Error('Failed to add item to cart');
+
+            const data = await response.json();
+            updateCartCounter(data.cartCount);
+            showToast('Item added to cart successfully!', 'success');
+        } catch (error) {
+            showToast('Failed to add item to cart', 'error');
+        }
+    }
+
+    // Load Cart Count on Page Load
+    async function loadCartCount() {
+        try {
+            const token = localStorage.getItem('token');
+            if (!token) return;
+
+            const response = await fetch('/api/cart/count', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!response.ok) throw new Error('Failed to load cart count');
+
+            const data = await response.json();
+            updateCartCounter(data.count);
+        } catch (error) {
+            console.error('Error loading cart count:', error);
+        }
+    }
+
+    // Load cart count when page loads
+    loadCartCount();
+    </script>
+
+    <!-- Profile Picture Modal -->
+    <div id="profilePicModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" id="closeProfilePicModal">&times;</span>
+            <h2>Change Profile Picture</h2>
+            <img id="currentProfilePic" src="assets/images/default-avatar.png" alt="Current Profile Picture" style="max-width: 150px; max-height: 150px; display: block; margin: 1rem auto; border-radius: 50%;">
+            <form id="profilePicForm">
+                <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+                <button type="button" id="selectPicBtn" class="btn" style="width: 100%;">Select Picture</button>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">Upload Picture</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html> 

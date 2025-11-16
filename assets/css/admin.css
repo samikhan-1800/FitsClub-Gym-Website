@@ -1,0 +1,14 @@
+.badge {
+  background: #ffd700;
+  color: #111317;
+  border-radius: 50%;
+  padding: 0.2em 0.6em;
+  font-size: 0.9em;
+  font-weight: bold;
+  margin-left: 0.5em;
+  vertical-align: middle;
+  display: inline-block;
+  min-width: 1.5em;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+} 

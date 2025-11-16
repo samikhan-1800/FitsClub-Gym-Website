@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Join FitClub - Sign up or login to start your fitness journey" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/join.css" />
+    <title>Join Now | FitClub</title>
+  </head>
+  <body>
+    <!-- Back Navigation -->
+    <div class="back-nav">
+      <a href="index.html" class="back-link">
+        <i class="ri-arrow-left-s-line"></i>
+        Return to Homepage
+      </a>
+      <div class="logo">
+        <img src="assets/images/logo.png" alt="FitClub Logo" />
+      </div>
+    </div>
+
+    <div class="join__container">
+      <div class="join__wrapper">
+        <!-- Sign Up Form -->
+        <div class="join__form" id="signupForm">
+          <h2>
+            <i class="ri-user-add-line"></i>
+            Create Account
+          </h2>
+          <p>Start your fitness journey with us</p>
+          <form id="signup">
+            <div class="form__group">
+              <input 
+                type="text" 
+                id="fullName" 
+                placeholder="Full Name" 
+                required 
+                autocomplete="name"
+              />
+              <i class="ri-user-line"></i>
+            </div>
+            <div class="form__group">
+              <input 
+                type="email" 
+                id="email" 
+                placeholder="Email Address" 
+                required 
+                autocomplete="email"
+              />
+              <i class="ri-mail-line"></i>
+            </div>
+            <div class="form__group">
+              <input 
+                type="password" 
+                id="password" 
+                placeholder="Password" 
+                required 
+                autocomplete="new-password"
+              />
+              <i class="ri-lock-line"></i>
+            </div>
+            <div class="form__group">
+              <input 
+                type="password" 
+                id="confirmPassword" 
+                placeholder="Confirm Password" 
+                required 
+                autocomplete="new-password"
+              />
+              <i class="ri-lock-password-line"></i>
+            </div>
+            <div class="form__group">
+              <select id="membershipType" required>
+                <option value="" disabled selected>Select Membership Type</option>
+                <option value="basic">Basic Plan (1000 PKR)</option>
+                <option value="weekly">Weekly Plan (1500 PKR)</option>
+                <option value="monthly">Monthly Plan (2000 PKR)</option>
+              </select>
+              <i class="ri-wallet-line"></i>
+            </div>
+            <button type="submit" class="btn">
+              <i class="ri-user-add-fill"></i>
+              Sign Up
+            </button>
+          </form>
+          <p class="form__switch">
+            Already have an account? 
+            <a href="#" id="showLogin">
+              <i class="ri-login-box-line"></i>
+              Login
+            </a>
+          </p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="join__form" id="loginForm" style="display: none;">
+          <h2>
+            <i class="ri-login-box-line"></i>
+            Welcome Back
+          </h2>
+          <p>Login to continue your fitness journey</p>
+          <form id="login">
+            <div class="form__group">
+              <input 
+                type="email" 
+                id="loginEmail" 
+                placeholder="Email Address" 
+                required 
+                autocomplete="email"
+              />
+              <i class="ri-mail-line"></i>
+            </div>
+            <div class="form__group">
+              <input 
+                type="password" 
+                id="loginPassword" 
+                placeholder="Password" 
+                required 
+                autocomplete="current-password"
+              />
+              <i class="ri-lock-line"></i>
+            </div>
+            <div class="form__options">
+              <label>
+                <input type="checkbox" id="rememberMe" />
+                <i class="ri-checkbox-line"></i>
+                Remember me
+              </label>
+              <a href="#" class="forgot-password">
+                <i class="ri-lock-password-line"></i>
+                Forgot Password?
+              </a>
+            </div>
+            <button type="submit" class="btn">
+              <i class="ri-login-box-fill"></i>
+              Login
+            </button>
+          </form>
+          <p class="form__switch">
+            Don't have an account? 
+            <a href="#" id="showSignup">
+              <i class="ri-user-add-line"></i>
+              Sign Up
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Form switching functionality with animation
+      document.getElementById('showLogin').addEventListener('click', function(e) {
+        e.preventDefault();
+        const signupForm = document.getElementById('signupForm');
+        const loginForm = document.getElementById('loginForm');
+        
+        signupForm.style.animation = 'fadeOut 0.5s ease forwards';
+        setTimeout(() => {
+          signupForm.style.display = 'none';
+          loginForm.style.display = 'block';
+          loginForm.style.animation = 'fadeIn 0.5s ease forwards';
+        }, 500);
+      });
+
+      document.getElementById('showSignup').addEventListener('click', function(e) {
+        e.preventDefault();
+        const signupForm = document.getElementById('signupForm');
+        const loginForm = document.getElementById('loginForm');
+        
+        loginForm.style.animation = 'fadeOut 0.5s ease forwards';
+        setTimeout(() => {
+          loginForm.style.display = 'none';
+          signupForm.style.display = 'block';
+          signupForm.style.animation = 'fadeIn 0.5s ease forwards';
+        }, 500);
+      });
+
+      // Form submission handling
+      document.getElementById('signup').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Collect form data
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const membershipType = document.getElementById('membershipType').value;
+
+        if (password !== confirmPassword) {
+          alert('Passwords do not match!');
+          return;
+        }
+
+        try {
+          const response = await fetch('http://localhost:5000/api/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              fullName,
+              email,
+              password,
+              membershipType
+            })
+          });
+
+          const data = await response.json();
+          if (data.success) {
+            alert('Signup successful! Welcome to Comsian Fitness Hut.');
+            e.target.reset();
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+          } else {
+            alert(data.message || 'Signup failed.');
+          }
+        } catch (err) {
+          alert('Error: ' + err.message);
+        }
+      });
+
+      document.getElementById('login').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        alert('Login handler triggered!');
+        try {
+          const response = await fetch('http://localhost:5000/api/auth/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              email: document.getElementById('loginEmail').value,
+              password: document.getElementById('loginPassword').value
+            })
+          });
+
+          if (!response.ok) {
+            alert('Network error or server not running.');
+            return;
+          }
+
+          const data = await response.json();
+          if (data.success) {
+            localStorage.setItem('token', data.token);
+            if (data.user && data.user.isAdmin) {
+              window.location.href = 'admin.html';
+            } else {
+              window.location.href = 'dashboard.html';
+            }
+          } else {
+            alert(data.message || 'Login failed. Please check your credentials.');
+            document.getElementById('loginPassword').value = '';
+          }
+        } catch (err) {
+          alert('JavaScript error: ' + err.message);
+        }
+      });
+    </script>
+  </body>
+</html> 

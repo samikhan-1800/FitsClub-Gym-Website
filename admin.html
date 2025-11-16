@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Portal - FitClub</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">FitClub Admin</div>
+            <nav>
+                <a href="#" class="admin-link active" data-section="dashboard"><i class="ri-dashboard-line"></i> Dashboard</a>
+                <a href="#" class="admin-link" data-section="users"><i class="ri-user-3-line"></i> Users</a>
+                <a href="#" class="admin-link" data-section="programs"><i class="ri-booklet-line"></i> Programs</a>
+                <a href="#" class="admin-link" data-section="products"><i class="ri-shopping-bag-3-line"></i> Products</a>
+                <a href="#" class="admin-link" data-section="orders"><i class="ri-file-list-3-line"></i> Orders</a>
+                <a href="#" class="admin-link" id="adminLogout"><i class="ri-logout-box-r-line"></i> Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-main">
+            <h1 id="adminSectionTitle">Dashboard</h1>
+            <div id="adminContent"></div>
+            <!-- User Modal -->
+            <div id="userModal" class="admin-modal" style="display:none;">
+                <div class="admin-modal-content">
+                    <span class="admin-modal-close" id="closeUserModal">&times;</span>
+                    <h2 id="userModalTitle">Add User</h2>
+                    <form id="userForm">
+                        <input type="hidden" id="userId">
+                        <label>Full Name: <input type="text" id="userFullName" required></label><br>
+                        <label>Email: <input type="email" id="userEmail" required></label><br>
+                        <label>Password: <input type="password" id="userPassword"></label><br>
+                        <label>Is Admin: <input type="checkbox" id="userIsAdmin"></label><br>
+                        <label>Membership Type:
+                            <select id="userMembershipType">
+                                <option value="basic">Basic</option>
+                                <option value="premium">Premium</option>
+                                <!-- Add other membership types if needed -->
+                            </select>
+                        </label><br>
+                        <button type="submit" id="userFormSubmit">Save</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Program Modal -->
+            <div id="programModal" class="admin-modal" style="display:none;">
+                <div class="admin-modal-content">
+                    <span class="admin-modal-close" id="closeProgramModal">&times;</span>
+                    <h2 id="programModalTitle">Add Program</h2>
+                    <form id="programForm">
+                        <input type="hidden" id="programId">
+                        <label>Name: <input type="text" id="programName" required></label><br>
+                        <label>Price: <input type="number" id="programPrice" required></label><br>
+                        <label>Description: <textarea id="programDescription"></textarea></label><br>
+                        <label>Image URL: <input type="text" id="programImage" placeholder="Enter image URL or leave empty for default"></label><br>
+                        <label>Duration (days): <input type="number" id="programDuration" required></label><br>
+                        <button type="submit" id="programFormSubmit">Save</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Product Modal -->
+            <div id="productModal" class="admin-modal" style="display:none;">
+                <div class="admin-modal-content">
+                    <span class="admin-modal-close" id="closeProductModal">&times;</span>
+                    <h2 id="productModalTitle">Add Product</h2>
+                    <form id="productForm">
+                        <input type="hidden" id="productId">
+                        <label>Name: <input type="text" id="productName" required></label><br>
+                        <label>Price: <input type="number" id="productPrice" required></label><br>
+                        <button type="submit" id="productFormSubmit">Save</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Order Modal -->
+            <div id="orderModal" class="admin-modal" style="display:none;">
+                <div class="admin-modal-content">
+                    <span class="admin-modal-close" id="closeOrderModal">&times;</span>
+                    <h2 id="orderModalTitle">Update Order Status</h2>
+                    <form id="orderForm">
+                        <input type="hidden" id="orderId">
+                        <label>Status:
+                            <select id="orderStatus" required>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                        </label>
+                        <button type="submit" id="orderFormSubmit">Update</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html> 

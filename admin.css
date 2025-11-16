@@ -1,0 +1,376 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #181920;
+    color: #fff;
+}
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+.admin-sidebar {
+    width: 220px;
+    background: #23243a;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.admin-logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffcc00;
+    margin-bottom: 2rem;
+}
+.admin-link {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    padding: 0.95rem 1.2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    margin-bottom: 0.7rem;
+    transition: background 0.2s, color 0.2s;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+.admin-link i {
+    font-size: 1.7rem;
+    margin-right: 1rem;
+    display: inline-block;
+}
+.admin-link.active, .admin-link:hover {
+    background: #2d2e3e;
+    color: #ffcc00;
+}
+.admin-main {
+    flex: 1;
+    padding: 2rem;
+    background: #181920;
+}
+@media (max-width: 900px) {
+    .admin-layout { flex-direction: column; }
+    .admin-sidebar { width: 100%; flex-direction: row; gap: 1rem; padding: 1rem; }
+    .admin-link { margin-bottom: 0; margin-right: 1rem; }
+}
+.admin-modal {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 2000;
+}
+.admin-modal-content {
+    background: #23243a;
+    padding: 2.5rem 2.5rem 2rem 2.5rem;
+    border-radius: 1.2rem;
+    min-width: 380px;
+    color: #fff;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.admin-modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    cursor: pointer;
+    font-size: 2rem;
+    color: #ffcc00;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+.admin-modal-close:hover {
+    color: #ffe066;
+}
+#userForm label, #programForm label, #productForm label, #orderForm label {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 1rem 0 0.3rem 0;
+    color: #ffcc00;
+}
+#userForm input[type="text"],
+#userForm input[type="email"],
+#userForm input[type="password"],
+#programForm input[type="text"],
+#programForm input[type="number"],
+#productForm input[type="text"],
+#productForm input[type="number"],
+#orderForm input[type="text"],
+#orderForm input[type="number"],
+#programForm textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    margin-left: 0.7rem;
+    border: 1px solid #444;
+    border-radius: 0.5rem;
+    background: #181920;
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    transition: border 0.2s;
+}
+#userForm input[type="checkbox"],
+#programForm input[type="checkbox"] {
+    margin-left: 0.7rem;
+    transform: scale(1.2);
+}
+#userForm button,
+#programForm button,
+#productForm button,
+#orderForm button {
+    background: #ffcc00;
+    color: #23243a;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 0.7rem 2.2rem;
+    margin-top: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+#userForm button:hover,
+#programForm button:hover,
+#productForm button:hover,
+#orderForm button:hover {
+    background: #ffe066;
+    color: #181920;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+@media (max-width: 600px) {
+    .admin-modal-content {
+        min-width: 90vw;
+        padding: 1.2rem 0.5rem;
+    }
+}
+.admin-table button { margin: 0 0.25rem; }
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.toast.error {
+    background-color: #dc3545;
+}
+
+.toast.success {
+    background-color: #28a745;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Program Form Styles */
+#programForm textarea {
+    width: 100%;
+    min-height: 100px;
+    margin: 8px 0;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#programForm input[type="text"],
+#programForm input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#programForm label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 500;
+}
+
+/* Program Table Styles */
+.admin-table img {
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.admin-table td {
+    vertical-align: middle;
+}
+
+.dashboard-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.stat-card {
+    background: #23243a;
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    min-width: 180px;
+    transition: transform 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+.stat-icon {
+    font-size: 2.5rem;
+    margin-right: 1.2rem;
+}
+.stat-card.users .stat-icon { color: #ffcc00; }
+.stat-card.programs .stat-icon { color: #00b894; }
+.stat-card.products .stat-icon { color: #0984e3; }
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #fff;
+}
+.stat-label {
+    font-size: 1.1rem;
+    color: #bbb;
+}
+
+/* Beautify all admin tables (users, programs, products) */
+.admin-table {
+    width: 100%;
+    background: #23243a;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-top: 2rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+.admin-table th, .admin-table td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+}
+.admin-table th {
+    background: #23243a;
+    color: #ffcc00;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 2px solid #181920;
+}
+.admin-table tr {
+    transition: background 0.2s;
+}
+.admin-table tr:hover {
+    background: #292a3d;
+}
+.admin-table td {
+    color: #fff;
+    font-size: 1rem;
+    border-bottom: 1px solid #23243a;
+}
+.admin-table button {
+    background: #23243a;
+    color: #ffcc00;
+    border: 1px solid #ffcc00;
+    border-radius: 0.4rem;
+    padding: 0.4rem 1rem;
+    font-size: 1rem;
+    margin: 0 0.2rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.admin-table button:hover {
+    background: #ffcc00;
+    color: #23243a;
+    border: 1px solid #ffcc00;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 700px) {
+    .admin-table th, .admin-table td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.95rem;
+    }
+    .admin-table {
+        font-size: 0.95rem;
+    }
+}
+
+.edit-btn {
+    background: none;
+    border: none;
+    color: #00e676;
+    font-size: 1.4rem;
+    margin-right: 0.3rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    vertical-align: middle;
+}
+.edit-btn:hover {
+    color: #00b894;
+}
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ff5252;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    vertical-align: middle;
+}
+.delete-btn:hover {
+    color: #d63031;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+.section-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+.add-btn {
+    display: flex;
+    align-items: center;
+    background: #ffcc00;
+    color: #23243a;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 0.7rem 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.add-btn i {
+    font-size: 1.6rem;
+    margin-right: 0.7rem;
+}
+.add-btn:hover {
+    background: #ffe066;
+    color: #181920;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+} 
